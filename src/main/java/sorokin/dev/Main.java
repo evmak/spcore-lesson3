@@ -1,11 +1,25 @@
 package sorokin.dev;
 
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import sorokin.dev.impl.FormalGreetingService;
+import sorokin.dev.impl.FriendlyGreetingService;
+import sorokin.dev.printer.GreetingPrinterConstructor;
+import sorokin.dev.printer.GreetingPrinterField;
+import sorokin.dev.printer.GreetingPrinterSetter;
+
 public class Main {
     static void main() {
-        IO.println(String.format("Hello and welcome!"));
+        ApplicationContext context =
+                new AnnotationConfigApplicationContext(AppConfig.class);
 
-        for (int i = 1; i <= 5; i++) {
-            IO.println("i = " + i);
-        }
+        GreetingPrinterConstructor cPrinter = context.getBean(GreetingPrinterConstructor.class);
+        cPrinter.greet("Паша");
+
+        GreetingPrinterField fPrinter = context.getBean(GreetingPrinterField.class);
+        fPrinter.greet("Паша");
+
+        GreetingPrinterSetter sPrinter = context.getBean(GreetingPrinterSetter.class);
+        sPrinter.greet("Паша");
     }
 }
